@@ -1,0 +1,85 @@
+# Donde Acampar Uy
+
+Quiero hacer una web simple para que la gente pueda subir y descubrir lugares
+REMOTOS y poco conocidos donde tirar la carpa en Uruguay. La idea es una
+comunidad colaborativa: cada usuario puede aportar lugares, fotos y reseñas.
+NO es una app de rutas/tracks como Wikiloc (son puntos en el mapa, no
+recorridos) y TAMPOCO es un directorio de campings con servicios: son spots
+agrestes, naturales, para acampe libre.
+
+## Concepto
+
+Un mapa de Uruguay lleno de spots remotos para acampar, cada uno con fotos,
+descripción, ubicación exacta, si es gratis o de pago, sus características
+(acceso, agua, fogón, reparo, etc.) y reseñas de otra gente que estuvo ahí.
+La gracia es descubrir lugares que no están en ninguna guía de campings.
+
+## Funcionalidades principales (MVP)
+
+- Subir un lugar para acampar
+- Marcar la ubicación en el mapa (click en el mapa o búsqueda por dirección)
+- Subir fotos (varias por lugar)
+- Escribir una descripción
+- Reseñar un lugar (texto + puntaje de 1 a 5 estrellas)
+- Ver todos los lugares en un mapa interactivo
+- Filtrar lugares (gratis/pago, características, puntaje, departamento)
+- Indicar si es gratis o de pago (y si es pago, precio aproximado)
+
+## Funcionalidades adicionales (sumar al proyecto)
+
+- **Ficha detallada de cada lugar** con galería de fotos, mapa embebido,
+  promedio de puntaje y lista de reseñas
+- **Características** del lugar (checkboxes), pensadas para acampe agreste:
+  se llega en auto, hay que caminar, agua cerca (río/arroyo), agua potable,
+  se puede hacer fuego, sombra/árboles, reparo del viento, buena vista, señal
+  de celular, apto perros, tiene baño, campo privado (pedir permiso)
+- **Búsqueda y filtros combinados**: por departamento, por tipo (gratis/pago),
+  por características, por puntaje mínimo, por cercanía a mi ubicación
+- **Geolocalización**: botón "lugares cerca mío" usando la ubicación del navegador
+- **Vista lista + vista mapa** sincronizadas (hover en la lista resalta el pin)
+- **Autenticación de usuarios** (login con email o Google vía Supabase Auth)
+  para subir lugares y dejar reseñas; ver es libre sin login
+- **Perfil de usuario**: lugares que subió y reseñas que dejó
+- **Marcar favoritos / guardar lugares** para verlos después
+- **Moderación básica**: reportar un lugar o reseña con contenido inapropiado;
+  los lugares nuevos pueden quedar pendientes de aprobación
+- **Compartir** un lugar por link / WhatsApp
+- **Responsive / mobile-first**: la mayoría va a entrar desde el celular,
+  posiblemente en la ruta con poca señal
+- **SEO básico** para que cada lugar sea indexable por Google
+
+## Stack técnico
+
+- **Framework**: Next.js (App Router) con React y TypeScript
+- **Hosting**: Vercel
+- **Base de datos + Auth + Storage**: Supabase (Postgres para datos, Storage
+  para las fotos, Auth para usuarios). Usar Row Level Security en las tablas.
+- **Mapa**: MapLibre GL o Leaflet con tiles de OpenStreetMap (gratis, sin API key)
+- **Estilos**: Tailwind CSS, diseño limpio y con onda outdoor/camping
+- **Validación de formularios**: zod + react-hook-form
+
+## Modelo de datos (orientativo)
+
+- `places`: id, nombre, descripción, lat, lng, departamento, es_pago, precio,
+  servicios (jsonb o tabla aparte), user_id (autor), estado (pendiente/aprobado),
+  created_at
+- `photos`: id, place_id, url (en Supabase Storage), orden
+- `reviews`: id, place_id, user_id, puntaje (1-5), comentario, created_at
+- `profiles`: id (= auth user), nombre, avatar
+- `favorites`: user_id, place_id
+
+## Requisitos / criterios
+
+- Que sea simple de usar para gente no técnica
+- Mobile-first
+- Todo el texto de la interfaz en español (Uruguay)
+- Código prolijo y fácil de mantener
+- Que se pueda deployar en Vercel sin fricción
+- Empezar por el MVP funcionando end-to-end (subir lugar → verlo en el mapa →
+  reseñarlo) y después sumar lo demás
+
+## Fuera de alcance (por ahora)
+
+- Rutas / tracks GPS tipo Wikiloc
+- App nativa móvil
+- Pagos / reservas online
